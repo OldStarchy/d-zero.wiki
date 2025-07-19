@@ -49,7 +49,9 @@ As a Player
 
 ### Scale
 
-Based on
+For the wireframes built with [Excalidraw](https://excalidraw.com), the following "screen size" template exists as a guideline for how much space there will be to place things.
+
+A "small" sized text is equivalent to 20px (1rem) font in the browser per the image below.
 
 ```css
 body { font-size: 20px; padding: 1rem; display: flex; gap: 0.5rem; }
