@@ -1,3 +1,2 @@
-[Home](Home)
-* [Components](components)
+* Components
   * [Sidebar](components_sidebar)
