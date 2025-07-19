@@ -1,3 +1,5 @@
+See the sidebar for other pages ->
+
 ## UX Philosophy
 
 UX should be driven by 3 factors
@@ -116,7 +118,7 @@ Some information about the user can be discerned by cookies / local
 storage, if no data is stored for the user (they are new) an
 onboarding page is shown (Home - Onboarding),
 
-### Initiative Table
+### [Initiative Table](ComponentsInitiativeTable)
 
 Primary utility for managing an in-game encounter
 
@@ -128,6 +130,8 @@ Required information:
 - Initiative
 - Character list with
   - attributes, statuses, and abilities
+
+### [Character View](components/Character.excalidraw.png)
 
 ## Wizards
 

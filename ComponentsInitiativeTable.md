@@ -28,3 +28,5 @@ For example, a GM may want to hide the ACs and abilities of all NPCs from the pl
 As there's a lot of information to display, important information will need to be prioritized and additional information to be revealed on demand.
 
 ![Initiative Table](components/InitiativeTable.excalidraw.png)
+
+![Character View](components/Character.excalidraw.png)
