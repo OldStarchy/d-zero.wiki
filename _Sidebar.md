@@ -1,2 +1,0 @@
-* Components
-  * [Sidebar](ComponentsSidebar)
