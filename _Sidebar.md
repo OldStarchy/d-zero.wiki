@@ -1,2 +1,2 @@
 * Components
-  * [Sidebar](components_sidebar)
+  * [Sidebar](ComponentsSidebar)
