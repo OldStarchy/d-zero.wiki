@@ -1,26 +1,3 @@
-# DnDnMe (name TBC)
-
-<!-- TOC depthfrom:2 -->
-
-- [UX Philosophy](#ux-philosophy)
-    - [Convenience](#convenience)
-    - [Discoverability](#discoverability)
-    - [Flexibility AKA User Control](#flexibility-aka-user-control)
-- [Purpose](#purpose)
-- [UX Decisions](#ux-decisions)
-    - [Scale](#scale)
-- [Ambient Services](#ambient-services)
-    - [Room Information](#room-information)
-    - [Messaging](#messaging)
-    - [Character Management](#character-management)
-- [Screens/Components](#screenscomponents)
-    - [Home](#home)
-    - [Initiative Table](#initiative-table)
-- [Wizards](#wizards)
-    - [Onboarding](#onboarding)
-
-<!-- /TOC -->
-
 ## UX Philosophy
 
 UX should be driven by 3 factors
