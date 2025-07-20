@@ -4,6 +4,117 @@
   "source": "https://marketplace.visualstudio.com/items?itemName=pomdtr.excalidraw-editor",
   "libraryItems": [
     {
+      "status": "unpublished",
+      "elements": [
+        {
+          "id": "gEC0a5WfTymhaGC7hOG-n",
+          "type": "rectangle",
+          "x": 469.4700770636541,
+          "y": -148.45819243069718,
+          "width": 554.0598458726918,
+          "height": 1236.9163848613944,
+          "angle": 0,
+          "strokeColor": "#1e1e1e",
+          "backgroundColor": "transparent",
+          "fillStyle": "solid",
+          "strokeWidth": 2,
+          "strokeStyle": "dashed",
+          "roughness": 0,
+          "opacity": 100,
+          "groupIds": [
+            "qM-0Z7uf2ivEjbC8CL4Os"
+          ],
+          "frameId": null,
+          "index": "a0",
+          "roundness": null,
+          "seed": 179496262,
+          "version": 1327,
+          "versionNonce": 698760333,
+          "isDeleted": false,
+          "boundElements": [],
+          "updated": 1752982033039,
+          "link": null,
+          "locked": true
+        },
+        {
+          "id": "KsiN2DQf-TXrCacy0Uyxh",
+          "type": "rectangle",
+          "x": 470.0000000000001,
+          "y": 1010.5714285714287,
+          "width": 550,
+          "height": 72.85714285714289,
+          "angle": 0,
+          "strokeColor": "transparent",
+          "backgroundColor": "#e9ecef",
+          "fillStyle": "solid",
+          "strokeWidth": 2,
+          "strokeStyle": "solid",
+          "roughness": 1,
+          "opacity": 100,
+          "groupIds": [
+            "qM-0Z7uf2ivEjbC8CL4Os"
+          ],
+          "frameId": null,
+          "index": "a1",
+          "roundness": null,
+          "seed": 1153729133,
+          "version": 175,
+          "versionNonce": 1481858755,
+          "isDeleted": false,
+          "boundElements": [
+            {
+              "type": "text",
+              "id": "u9xj23rwOzluKk9BWYmSZ"
+            }
+          ],
+          "updated": 1752982033039,
+          "link": null,
+          "locked": true
+        },
+        {
+          "id": "u9xj23rwOzluKk9BWYmSZ",
+          "type": "text",
+          "x": 511.1132812500001,
+          "y": 1037,
+          "width": 467.7734375,
+          "height": 20,
+          "angle": 0,
+          "strokeColor": "#1e1e1e",
+          "backgroundColor": "#e9ecef",
+          "fillStyle": "solid",
+          "strokeWidth": 2,
+          "strokeStyle": "solid",
+          "roughness": 1,
+          "opacity": 100,
+          "groupIds": [
+            "qM-0Z7uf2ivEjbC8CL4Os"
+          ],
+          "frameId": null,
+          "index": "a2",
+          "roundness": null,
+          "seed": 524528845,
+          "version": 169,
+          "versionNonce": 271131373,
+          "isDeleted": false,
+          "boundElements": [],
+          "updated": 1752982033039,
+          "link": null,
+          "locked": true,
+          "text": "Area reserved for native phone guestures, enable/disable in config",
+          "fontSize": 16,
+          "fontFamily": 5,
+          "textAlign": "center",
+          "verticalAlign": "middle",
+          "containerId": "KsiN2DQf-TXrCacy0Uyxh",
+          "originalText": "Area reserved for native phone guestures, enable/disable in config",
+          "autoResize": true,
+          "lineHeight": 1.25
+        }
+      ],
+      "id": "hhHcwTgwy6qhLh72aq98-",
+      "created": 1752982036805
+    },
+    {
       "id": "jS4-hEDSOMxiMmOGbwOq4",
       "status": "unpublished",
       "elements": [
@@ -644,41 +755,6 @@
         }
       ],
       "created": 1752911284778
-    },
-    {
-      "id": "5gZ-80jpZv_Fpher1SYgu",
-      "status": "unpublished",
-      "elements": [
-        {
-          "id": "DbFoIa3ckW4dP7EXrZ-_G",
-          "type": "rectangle",
-          "x": 467.8305344500932,
-          "y": -148.45819243069718,
-          "width": 554.0598458726918,
-          "height": 1236.9163848613944,
-          "angle": 0,
-          "strokeColor": "#1e1e1e",
-          "backgroundColor": "transparent",
-          "fillStyle": "solid",
-          "strokeWidth": 2,
-          "strokeStyle": "dashed",
-          "roughness": 0,
-          "opacity": 100,
-          "groupIds": [],
-          "frameId": null,
-          "index": "a1",
-          "roundness": null,
-          "seed": 1484076440,
-          "version": 1320,
-          "versionNonce": 437847528,
-          "isDeleted": false,
-          "boundElements": [],
-          "updated": 1752910520288,
-          "link": null,
-          "locked": true
-        }
-      ],
-      "created": 1752911244578
     },
     {
       "id": "2BcX3CDqOgH6JxqlU2GYO",
