@@ -27,3 +27,30 @@ Character Archetypes at least initially will be fulfilled by the DnD5EAPI servic
 
 Though recurring characters across games are possible, characters will be scoped to "worlds" (aka Games).
 As different games follow different rules and mechanics, its not guaranteed that character information will be transferable.
+
+## Automation
+
+In many TTRPGs there are automatic state changes that take place during particular events.
+For example, debuff's like poison may only last a number of turns and can that can be tracked automatically.
+
+Where it makes sense, there will be automations available to help manipulate the game state.
+
+These automations can be customized in a "When X occurs\[, if Y], do Z" editor.
+The capability of this editor will depend on implementation details TBD.
+
+Eg. 1 decrementing debuffs
+
+- When 'end of turn' occurs, do 'For each {current.turn.players}: For each {player.debuffs}: if debuff.timer > 0 decrement debuff timers; if debuf.timer == 0: Remove Debuff {player} {debuff}'
+
+Eg. 2 "popcorn initiative"
+
+- When 'end of turn' occurs,
+  - do 'For each {current.turn.players}: Add Debuff {player} "already had turn"'
+  - do 'Set currentTurn.players: {prompt {current player} choice in {current.encounter.players where !"already had turn"}}'
+  - if {players.every("already had turn")}, do 'Remove Debuff {current.encounter.players} "already had turn"'
+
+Automations will have access to as much structured information about the game state as possible, as well as being able to define and query custom metadata about any object in the game.
+
+## Extensibility
+
+Automations will only go so far, ultimately the most customizability will be provided by a plugin system that will provide full kits of new functionality.
