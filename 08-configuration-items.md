@@ -23,23 +23,11 @@ interface RoomMeta {
     name: string;
 }
 
-// TODO: Some of the instance methods are only available to the GM, perhaps
-// separate HostedRoom and JoinedRoom would be better. Especially since players
-// should not be able to re-host someone elses room.
-interface Room {
+interface HostedRoom {
     /**
      * Creates a new room as a GM backed by LocalStorage
      */
-    static createLocal(meta: RoomMeta): Room;
-
-    /**
-     * Tries to join an existing room shared to a server via [host] with a room
-     * code.
-     * 
-     * Throws: ConnectionFailedError if the serverApi is inaccessible
-     * Throws: RoomNotFoundError if the room code is invalid
-     */
-    static join(serverApi: ServerApi, roomCode: string): Promise<Room>;
+    static create(meta: RoomMeta): HostedRoom;
 
     /**
      * Rejoins an existing room via a membership token
@@ -47,11 +35,9 @@ interface Room {
      * Throws: ConnectionFailedError if the serverApi is inaccessible
      * Throws: RoomNotFoundError if the associated room no longer exists
      */
-    static reconnect(serverApi: ServerApi, token: MembershipToken): Promise<Room>;
+    static reconnect(serverApi: ServerApi, token: MembershipToken): Promise<HostedRoom>;
 
-    updateMeta(update: Merge<RoomMeta>['merge']): void;
-
-    readonly meta: BehaviorSubject<RoomMeta>;
+    readonly meta: DocumentApi<RoomMeta>;
     /**
      * Provides access to the database of creatures
      */
@@ -59,18 +45,48 @@ interface Room {
     readonly members: MembersCollection;
 
     /**
-     * Connects to a Server to allow remote participants to join the Room.
+     * Connects to a Server to allow remote participants to join the Room via a
+     * server.
+     * 
+     * ```
+     * const publication = await room.publish(new ServerApi(myServerUrl));
+     * 
+     * console.log(publication.createShareUrl());
+     * ```
      */
-    host(serverApi: ServerApi): Promise<RoomHost>;
-    readonly hosts: ReadonlyMap<string, RoomHost>;
+    publish(serverApi: ServerApi): Promise<RoomPublication>;
+    readonly hosts: ReadonlyMap<string, RoomPublication>;
+
+    connectPopout(port: MessagePort);
 }
 
-interface RoomHost {
+interface RoomPublication {
     readonly token: MembershipToken;
     readonly roomCode: string;
     readonly serverApi: ServerApi;
 
     createShareUrl(): URL;
+}
+
+interface JoinedRoom {
+    static join(serverApi: ServerApi, roomCode: string): Promise<JoinedRoom>;
+
+    /**
+     * Rejoins an existing room via a membership token
+     * 
+     * Throws: ConnectionFailedError if the serverApi is inaccessible
+     * Throws: RoomNotFoundError if the associated room no longer exists
+     */
+    static reconnect(serverApi: ServerApi, token: MembershipToken): Promise<JoinedRoom>;
+
+    static join(port: MessagePort): Promise<JoinedRoom>;
+
+    readonly meta: DocumentApi<RoomMeta>;
+    /**
+     * Provides access to the database of creatures
+     */
+    readonly creatures: CreatureCollection;
+    readonly members: MembersCollection;
 }
 
 interface ServerApi {
@@ -80,30 +96,45 @@ interface ServerApi {
      * 
      * The room can be connected to using the Membership Token and shared via the roomCode
      */
-    createRoom(): { token: MembershipToken, roomCode: string };
-    createShareUrl(roomCode: string): URL;
+    createRoom(): Promise<{ token: MembershipToken, roomCode: string }>;
+
+    /**
+     * Joins an existing room shared to a server via [host] with a room
+     * code.
+     * 
+     * Throws: ConnectionFailedError if the serverApi is inaccessible
+     * Throws: RoomNotFoundError if the room code is invalid
+     */
+    join(roomCode: string): Promise<{ token: MembershipToken }>;
+
+    connect(token: MembershipToken): Promise<WebSocket>;
 }
 
-interface CreatureCollection {
-    list(): Promise<CreatureApi[]>;
-    getById(id: string): Promise<CreatureApi | null>;
+interface Collection<T, TFilter> {
+    get(filter?: TFilter): Promise<DocumentApi<T>[]>;
+    getOne(filter: TFilter): Promise<DocumentApi<T> | null>;
+    create(creature: Creature): Promise<DocumentApi<T>>;
+}
+
+interface CreatureCollection extends Collection<DocumentApi<T>> {
     getByName(name: string): Promise<CreatureApi | null>;
-    create(creature: Creature): Promise<CreatureApi>;
 }
 
-interface CreatureApi {
-    readonly id: string;
-    readonly data: BehaviorSubject<Creature>;
+interface DocumentApi<T> {
+    readonly data: BehaviorSubject<T>;
 
-    update(changeSet: ChangeSet<Creature>): Promise<void>;
+    update(changeSet: ChangeSet<T>): Promise<void>;
     delete(): Promise<void>;
 
+    subscribe(callback: (data: T) => void): () => void;
+    
     /**
      * Convenience method for `useBehaviorSubject(this.data)`;
      */
-    use(): Readonly<Creature & {id: string}>;
-    subscribe(callback: (creature: Creature) => void): () => void;
+    use(): Readonly<T & {id: string}>;
 }
+
+type CreatureApi = DocumentApi<Creature>;
 ```
 
 ```ts
