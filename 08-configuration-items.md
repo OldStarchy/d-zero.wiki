@@ -24,6 +24,8 @@ interface RoomMeta {
 }
 
 interface HostedRoom {
+    // TODO: consider mongodb-like (mongoose) layer around localstorage (or
+    // IndexedDB)
     /**
      * Creates a new room as a GM backed by LocalStorage
      */
@@ -43,10 +45,15 @@ interface HostedRoom {
      */
     readonly creatures: CreatureCollection;
     readonly members: MembersCollection;
+    // TODO: memos etc. (arbitrary things that people want to share with others)
+
+    // TODO: permissions for read/write meta and creatures
 
     /**
      * Connects to a Server to allow remote participants to join the Room via a
      * server.
+     * 
+     * A room can only be published to a server once at a time.
      * 
      * ```
      * const publication = await room.publish(new ServerApi(myServerUrl));
@@ -57,6 +64,10 @@ interface HostedRoom {
     publish(serverApi: ServerApi): Promise<RoomPublication>;
     readonly hosts: ReadonlyMap<string, RoomPublication>;
 
+    /**
+     * Serves a similar role to publish, but instead allows a popout window
+     * to connect (for secondary monitors on the GM's device)
+     */
     connectPopout(port: MessagePort);
 }
 
@@ -66,6 +77,17 @@ interface RoomPublication {
     readonly serverApi: ServerApi;
 
     createShareUrl(): URL;
+
+    /**
+     * Number of clients connected via this publication
+     */
+    readonly clients: number;
+
+    /**
+     * Disconnect all clients and end the publication, invalidating the roomCode
+     * and all membership tokens.
+     */
+    revoke(): Promise<void>;
 }
 
 interface JoinedRoom {
@@ -116,6 +138,9 @@ interface Collection<T, TFilter> {
     create(creature: Creature): Promise<DocumentApi<T>>;
 }
 
+// TODO: consider "collection view" that wraps (adapter pattern) a collection
+// with a permission layer per client.
+
 interface CreatureCollection extends Collection<DocumentApi<T>> {
     getByName(name: string): Promise<CreatureApi | null>;
 }
@@ -134,7 +159,11 @@ interface DocumentApi<T> {
     use(): Readonly<T & {id: string}>;
 }
 
-type CreatureApi = DocumentApi<Creature>;
+interface CreatureApi extends DocumentApi<Creature> {}
+
+interface MemberApi extends DocumentApi<Member> {
+    directMessageChannel: Collection<{message: string, time: Date}>;
+}
 ```
 
 ```ts
