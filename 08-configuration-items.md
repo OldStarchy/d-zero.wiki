@@ -309,17 +309,17 @@ interface RoomEvents {
      * Reserved (unused)
      */
     'room.members.kicked': { reason?: string };
-
-    /**
-     * Sent to all connected sockets when the Room is deleted via the Rest API
-     */
-    'room.deleted': void;
     
     /**
      * Triggered when the first WebSocket from a user connects and when the last
      * WebSocket from a user disconnects.
      */
-    'room.presence.user': { id: string; connected: boolean };
+    'room.members.presence': { id: string; connected: boolean };
+
+    /**
+     * Sent to all connected sockets when the Room is deleted via the Rest API
+     */
+    'room.deleted': void;
     
     /**
      * Triggered when a message from another user is sent to this user
