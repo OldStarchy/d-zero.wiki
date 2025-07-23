@@ -166,6 +166,8 @@ interface MemberApi extends DocumentApi<Member> {
 }
 ```
 
+### Example 
+
 ```ts
 // GM
 const room = Room.createLocal();
@@ -223,6 +225,166 @@ await sybilApi.update({
     }
 });
 
+```
+
+## Sync API Transport
+
+Each connection is mediated by a transport.
+
+There are 3 types of connections in the Sync API
+
+* From Player to GM via Server
+* From Secondary Screen to Main Screen
+
+### Player to GM via Server
+
+Multiple users can connect to a room via a Server, each one needs to be uniquely identifiable as each belongs to a player that needs access control and moderation.
+
+The individual connections however are maintained by the Server, so information and metadata needs to be communicated between the GM Instance and the Server.
+
+Thus the Player-GM connection is implemented by Player-Server and GM-Server connections.
+The collection of members connected this way is encapsulated by a Room.
+
+The following Room manipulations are defined:
+
+* `POST /room` Creates a Room on the server
+  * Authentication: none
+  * Parameters: none
+  * Return: 200 The room was created
+    * Body: `{ roomCode: string; membershipToken: string; }`
+* `POST /room/:roomCode/join` Joins a room
+  * Authentication: none
+  * Parameters: `Path(roomCode)`
+  * Return: 200 Room exists and was joined
+    * Body: `{ membershipToken: string; }`
+  * Return: 401 Membership Token not recognized
+  * Return: 403 Room is full
+  * Return: 404 Room does not exist
+* `GET /room` Queries information about the Room associated with the `membershipToken`
+  * Authentication: Bearer token `membershipToken`
+  * Parameters: none
+  * Return: 200 Room exists
+    * Body: `{ roomCode: string; members: string[]; }`
+  * Return: 401 Membership Token not recognized
+  * Return: 404 Room does not exist
+* `DELETE /room` Deletes the room associated with the `membershipToken`
+  * Authentication: Bearer token `membershipToken` belonging to the GM
+  * Parameters: none
+  * Return: 201 Room was deleted
+  * Return: 401 Membership Token not recognized
+  * Return: 403 Membership token does not belong to the GM
+  * Return: 404 Room not found
+* `WEBSOCKET_UPGRADE /room` Connects to the room associated with the `membershipToken`
+  * Authentication: Bearer token `membershipToken`
+  * Parameters: none
+  * Return: WebSocket Room was found and connected
+  * Return: 401 Membership Token not recognized
+
+In addition to being able to query the current state of a Room via the REST API, updates will be pushed to the GM over connected WebSockets.
+
+Messages sent over WebSockets will be wrapped in an object and JSON encoded.
+
+```ts
+interface ServerToUserMessage<T in keyof RoomEvents> {
+    type: T;
+    data: AllEvents[T];
+}
+```
+
+The following Room events are defined:
+
+```ts
+interface RoomEvents {
+    /**
+     * Triggered during a successful call to `ServerApi.join(roomCode)`
+     */
+    'room.members.joined': { id: string; };
+
+    /**
+     * Reserved (unused)
+     */
+    'room.members.left': { id: string; reason?: string; };
+
+    /**
+     * Reserved (unused)
+     */
+    'room.members.kicked': { reason?: string };
+
+    /**
+     * Sent to all connected sockets when the Room is deleted via the Rest API
+     */
+    'room.deleted': void;
+    
+    /**
+     * Triggered when the first WebSocket from a user connects and when the last
+     * WebSocket from a user disconnects.
+     */
+    'room.presence.user': { id: string; connected: boolean };
+    
+    /**
+     * Triggered when a message from another user is sent to this user
+     */
+    'user.message': { sender: string; data: unknown };
+}
+```
+
+> Note that a user ID is not necessarily the same as their membership token.
+
+Obtaining information about the user is not part of the Server's role, and should be handled by the Player-GM pseudo connection. Such communication is handled by the `'user.message'` event.
+
+Messages can be sent by users to one or more other users by sending a JSON serialized object.
+
+```ts
+interface UserToServerMessage {
+    /**
+     * The ID of the intended recipient, or undefined to broadcast
+     */
+    to?: string;
+
+    /**
+     * Arbitrary data defined by the Sync API
+     */
+    data: unknown;
+}
+```
+
+For example, a user with id `A` sends this message
+
+> Here the message type "dm" is just used as an example
+
+```json
+{
+    "to": "B",
+    "data": {
+        "type": "dm",
+        "data": {
+            "parts": [{
+                "type": "plain",
+                "content": "Hi"
+            }]
+        }
+    }
+}
+```
+
+will be received by user `B` if they exist
+
+```json
+{
+    "type": "user.message",
+    "data": {
+        "sender": "A",
+        "data": {
+            "type": "dm",
+            "data": {
+                "parts": [{
+                    "type": "plain",
+                    "content": "Hi"
+                }]
+            }
+        }
+    }
+}
 ```
 
 ## Appendix
