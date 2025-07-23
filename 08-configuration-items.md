@@ -231,7 +231,7 @@ await sybilApi.update({
 
 Each connection is mediated by a transport.
 
-There are 3 types of connections in the Sync API
+There are 2 types of connections in the Sync API
 
 * From Player to GM via Server
 * From Secondary Screen to Main Screen
@@ -386,6 +386,16 @@ will be received by user `B` if they exist
     }
 }
 ```
+
+### Secondary Screen to Main Screen
+
+The Secondary Screen is a popout window the GM can display on a player-facing monitor when the App is operated via a PC.
+Therefor the data it can display is subject to the same restrictions of a player.
+
+To (hopefully) simplify its integration in the Sync API it is treated as a player from a HostedRoom perspective.
+
+Messages sent in either direction consist only of messages defined by the Sync API.
+Such messages are not defined by the Sync API Transport.
 
 ## Appendix
 
