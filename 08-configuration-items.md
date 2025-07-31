@@ -262,14 +262,14 @@ The following Room manipulations are defined:
   * Return: 404 Room does not exist
 * `GET /room` Queries information about the Room associated with the `membershipToken`
   * Authentication: Bearer token `membershipToken`
-  * Parameters: none
+  * Parameters: `BasicAuth(membershipToken)`
   * Return: 200 Room exists
-    * Body: `{ roomCode: string; members: string[]; }`
+    * Body: `{ id: string; gameMasterId: string; roomCode: string; members: { id: string; online: bool }[]; }`
   * Return: 401 Membership Token not recognized
   * Return: 404 Room does not exist
 * `DELETE /room` Deletes the room associated with the `membershipToken`
   * Authentication: Bearer token `membershipToken` belonging to the GM
-  * Parameters: none
+  * Parameters: `BasicAuth(membershipToken)`
   * Return: 201 Room was deleted
   * Return: 401 Membership Token not recognized
   * Return: 403 Membership token does not belong to the GM
