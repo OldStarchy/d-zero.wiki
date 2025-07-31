@@ -274,9 +274,9 @@ The following Room manipulations are defined:
   * Return: 401 Membership Token not recognized
   * Return: 403 Membership token does not belong to the GM
   * Return: 404 Room not found
-* `WEBSOCKET_UPGRADE /room` Connects to the room associated with the `membershipToken`
-  * Authentication: Bearer token `membershipToken`
-  * Parameters: none
+* `WEBSOCKET_UPGRADE /room/ws/:membershipToken` Connects to the room associated with the `membershipToken`
+  * Authentication: none
+  * Parameters: `Path(membershipToken)`
   * Return: WebSocket Room was found and connected
   * Return: 401 Membership Token not recognized
 
